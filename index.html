@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SU CHAN & WINSTON</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Style for video and images */
+    .media-container {
+      text-align: center;
+    }
+
+    video, .media-container img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto 20px; /* spacing between each element */
+    }
+
+    /* Center the button horizontally */
+    .button-container {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 14px 30px;
+      font-size: 20px;
+      cursor: pointer;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(45deg, #d4af37, #f7e599);
+      color: #2c2c2c;
+      box-shadow: 0 4px 10px rgba(212, 175, 55, 0.6);
+      transition: background 0.3s ease;
+      font-family: 'Georgia', serif;
+      font-weight: 700;
+    }
+
+    button:hover {
+      background: linear-gradient(45deg, #f7e599, #d4af37);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Button centered horizontally -->
+  <div class="button-container">
+    <button onclick="playMusic()">Play Music</button>
+  </div>
+
+  <!-- Hidden YouTube player -->
+  <iframe
+    id="ytplayer"
+    width="0" height="0"
+    style="position:absolute; left:-9999px;"
+    src="https://www.youtube.com/embed/wIj6YerA4t8?enablejsapi=1&loop=1&playlist=wIj6YerA4t8"
+    frameborder="0"
+    allow="autoplay; encrypted-media"
+    allowfullscreen>
+  </iframe>
+
+  <!-- Video and Image Gallery -->
+  <div class="media-container">
+    <video autoplay muted loop playsinline>
+      <source src="video.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+
+    <img src="1.jpg" alt="Image 1" />
+    <img src="2.jpg" alt="Image 2" />
+    <img src="3.jpg" alt="Image 3" />
+    <img src="4.jpg" alt="Image 4" />
+    <img src="5.jpg" alt="Image 5" />
+  </div>
+
+  <script>
+    function playMusic() {
+      const player = document.getElementById("ytplayer").contentWindow;
+      player.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+    }
+  </script>
+
+</body>
+</html>
